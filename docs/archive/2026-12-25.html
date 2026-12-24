@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>물류 데일리 브리핑 | 2026-12-25</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('logistics-brief-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-page: #f5f7fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eef2f8;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --border-color: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-text: #1d4ed8;
+      --company-badge-bg: #ecfdf5;
+      --company-badge-text: #047857;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius-lg: 16px;
+      --radius-md: 10px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #1f2937;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --accent-text: #93c5fd;
+      --company-badge-bg: rgba(16, 185, 129, 0.15);
+      --company-badge-text: #6ee7b7;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .header {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .live-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      letter-spacing: 0.03em;
+    }
+
+    .updated-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .archive-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-subtle);
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+    }
+
+    .archive-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .archive-select {
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .archive-select option {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 8px 13px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .theme-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Quick navigation */
+    .quick-nav {
+      padding: 18px 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .nav-count {
+      font-size: 0.76rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+
+    .summary-stat {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    main {
+      padding: 16px 0 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .section {
+      scroll-margin-top: 92px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .section-badge.company {
+      background-color: var(--company-badge-bg);
+      color: var(--company-badge-text);
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-count {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Cards grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .source-tag {
+      font-weight: 700;
+      color: var(--accent-text);
+      background-color: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+
+    .card-title a {
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .card-title a:hover {
+      color: var(--accent);
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .bullet-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .card-footer {
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .read-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent-text);
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background-color: var(--accent-soft);
+      transition: opacity 0.15s ease;
+    }
+
+    .read-link:hover {
+      opacity: 0.85;
+    }
+
+    .empty-card {
+      background-color: var(--bg-surface);
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border-color);
+      padding: 24px 0 40px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 820px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-title-row">
+          <a class="brand-title" href="../index.html">📦 물류 데일리 브리핑</a>
+          <span class="live-pill">2026-12-25</span>
+        </div>
+        <p class="updated-meta">최종 업데이트: 2026년 12월 25일 07:06 KST</p>
+      </div>
+
+      <div class="controls">
+        <div class="archive-wrap">
+          <label class="archive-label" for="archive-select">지난 브리핑</label>
+          <select id="archive-select" class="archive-select" aria-label="브리핑 날짜 선택">
+            
+            <option value="2026-12-25" selected>2026-12-25</option>
+            
+            <option value="2026-12-24" >2026-12-24</option>
+            
+            <option value="2026-12-23" >2026-12-23</option>
+            
+            <option value="2026-12-22" >2026-12-22</option>
+            
+          </select>
+        </div>
+        <button type="button" id="theme-toggle" class="theme-btn" aria-label="테마 전환">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-text">다크 모드</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="quick-nav" aria-label="섹션 바로가기">
+      <div class="nav-pills">
+        
+        <a class="nav-pill" href="#industry">
+          <span>오늘의 물류업계 핵심 이슈</span>
+          <span class="nav-count">5</span>
+        </a>
+        
+        <a class="nav-pill" href="#company-1">
+          <span>CJ대한통운 주요 동향</span>
+          <span class="nav-count">5</span>
+        </a>
+        
+        <a class="nav-pill" href="#company-2">
+          <span>롯데글로벌로지스 주요 동향</span>
+          <span class="nav-count">4</span>
+        </a>
+        
+        <a class="nav-pill" href="#company-3">
+          <span>BGF로지스 주요 동향</span>
+          <span class="nav-count">0</span>
+        </a>
+        
+      </div>
+      <div class="summary-stat">최근 24시간 기준 · 총 14건 요약</div>
+    </nav>
+
+    <main>
+      
+      <section class="section" id="industry">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-badge ">INDUSTRY</span>
+            <h2 class="section-title">오늘의 물류업계 핵심 이슈</h2>
+          </div>
+          <span class="section-count">5건</span>
+        </div>
+
+        
+        <div class="cards-grid">
+          
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span class="source-tag">글로벌이코노믹</span>
+                <time>2026-12-25 03:40 KST</time>
+              </div>
+              <h3 class="card-title">
+                <a href="https://news.google.com/rss/articles/CBMiggFBVV95cUxOak1vNDZ1QmdEblVZdWtGWnhFTFhYTzhtWHlfNVktOVJLUGpBS3RBRmJSVlNZaG9LZXZ5ajlfX3RNWldRNkdXak1LRERRRExwOFhiY1ByNGRlYnRSem1YdXRFeXcyWURmRGJmLXNWbTRRaUhmXzNiZ3d0NXBzZnBpVVl3?oc=5" target="_blank" rel="noopener noreferrer">［CES 2027 인사이드①］현대차그룹 물류 로봇 글로벌 현장 운영…CES서 사업 확장 예고</a>
+              </h3>
+              <ul class="bullet-list">
+                
+                <li>기사 제목: ［CES 2027 인사이드①］현대차그룹 물류 로봇 글로벌 현장 운영…CES서 사업 확장 예고</li>
+                
+                <li>출처 및 발행시각: 글로벌이코노믹 (2026-12-25 03:40 KST)</li>
+                
+                <li>AI 요약 호출 중 일시적 오류가 발생해 원문 링크를 대신 제공합니다.</li>
+                
+              </ul>
+            </div>
+            <div class="card-footer">
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMiggFBVV95cUxOak1vNDZ1QmdEblVZdWtGWnhFTFhYTzhtWHlfNVktOVJLUGpBS3RBRmJSVlNZaG9LZXZ5ajlfX3RNWldRNkdXak1LRERRRExwOFhiY1ByNGRlYnRSem1YdXRFeXcyWURmRGJmLXNWbTRRaUhmXzNiZ3d0NXBzZnBpVVl3?oc=5" target="_blank" rel="noopener noreferrer">
+                원문 보기 ↗
+              </a>
+            </div>
+          </article>
+          
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span class="source-tag">네이버 프리미엄콘텐츠</span>
+                <time>2026-12-25 02:37 KST</time>
+              </div>
+              <h3 class="card-title">
+                <a href="https://news.google.com/rss/articles/CBMifkFVX3lxTE5fVnZXU00xbW83enB0X2xnWEhCdnVGX3NkZm50SzNuWm44RExwYWZOaHhWSnFaZU5NWkRDdlEyU1lTUktVVlU4b05YNGF0OVNVQWlNYU40X1Q1UXl2SVlfeEszTGxFdUJyeHR4d1JTM2pGYjJuWjVTdHhqWlkyQQ?oc=5" target="_blank" rel="noopener noreferrer">택배 1위, 이제 CJ대한통운이 아닌 이유</a>
+              </h3>
+              <ul class="bullet-list">
+                
+                <li>기사 제목: 택배 1위, 이제 CJ대한통운이 아닌 이유</li>
+                
+                <li>출처 및 발행시각: 네이버 프리미엄콘텐츠 (2026-12-25 02:37 KST)</li>
+                
+                <li>AI 요약 호출 중 일시적 오류가 발생해 원문 링크를 대신 제공합니다.</li>
+                
+              </ul>
+            </div>
+            <div class="card-footer">
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMifkFVX3lxTE5fVnZXU00xbW83enB0X2xnWEhCdnVGX3NkZm50SzNuWm44RExwYWZOaHhWSnFaZU5NWkRDdlEyU1lTUktVVlU4b05YNGF0OVNVQWlNYU40X1Q1UXl2SVlfeEszTGxFdUJyeHR4d1JTM2pGYjJuWjVTdHhqWlkyQQ?oc=5" target="_blank" rel="noopener noreferrer">
+                원문 보기 ↗
+              </a>
+            </div>
+          </article>
+          
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span class="source-tag">다나와 자동차</span>
+                <time>2026-12-24 21:49 KST</time>
+              </div>
+              <h3 class="card-title">
+                <a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE1IcEhPZFdVVWFnSEJPS0ZqUVc2UmludkU5SzhYTmdfbWRDdWdlQTBnY1NrZG9YVzZHMGFhS1pkelVKd1dhNG8zQzVaME9wRXR0N2lRbmp3a1JqMHI1M1hXUFB3?oc=5" target="_blank" rel="noopener noreferrer">BMW, 차세대 휴머노이드 로봇 피겨 03 미국 공장 투입… 물류 자동화 가속</a>
+              </h3>
+              <ul class="bullet-list">
+                
+                <li>기사 제목: BMW, 차세대 휴머노이드 로봇 피겨 03 미국 공장 투입… 물류 자동화 가속</li>
+                
+                <li>출처 및 발행시각: 다나와 자동차 (2026-12-24 21:49 KST)</li>
+                
+                <li>AI 요약 호출 중 일시적 오류가 발생해 원문 링크를 대신 제공합니다.</li>
+                
+              </ul>
+            </div>
+            <div class="card-footer">
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE1IcEhPZFdVVWFnSEJPS0ZqUVc2UmludkU5SzhYTmdfbWRDdWdlQTBnY1NrZG9YVzZHMGFhS1pkelVKd1dhNG8zQzVaME9wRXR0N2lRbmp3a1JqMHI1M1hXUFB3?oc=5" target="_blank" rel="noopener noreferrer">
+                원문 보기 ↗
+              </a>
+            </div>
+          </article>
+          
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span class="source-tag">데일리저널</span>
+                <time>2026-12-24 20:59 KST</time>
+              </div>
+              <h3 class="card-title">
+                <a href="https://news.google.com/rss/articles/CBMiakFVX3lxTFBvaFNHOGY2aEZlRTJzV1VnSmVSRXV5R05EcWlDeVhjZmpNZHJ0VUZESHFWR2ViZno3Y01GaUs2RWZNdHlYNUVyeHpwQWExYVZKb2xSd2NDX1MxaWJrVm9IVm9aQVlyUTNJQlE?oc=5" target="_blank" rel="noopener noreferrer">해남군, 축산기자재 물류센터 준공</a>
+              </h3>
+              <ul class="bullet-list">
+                
+                <li>기사 제목: 해남군, 축산기자재 물류센터 준공</li>
+                
+                <li>출처 및 발행시각: 데일리저널 (2026-12-24 20:59 KST)</li>
+                
+                <li>AI 요약 호출 중 일시적 오류가 발생해 원문 링크를 대신 제공합니다.</li>
+                
+              </ul>
+            </div>
+            <div class="card-footer">
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMiakFVX3lxTFBvaFNHOGY2aEZlRTJzV1VnSmVSRXV5R05EcWlDeVhjZmpNZHJ0VUZESHFWR2ViZno3Y01GaUs2RWZNdHlYNUVyeHpwQWExYVZKb2xSd2NDX1MxaWJrVm9IVm9aQVlyUTNJQlE?oc=5" target="_blank" rel="noopener noreferrer">
+                원문 보기 ↗
+              </a>
+            </div>
+          </article>
+          
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span class="source-tag">스트레이트뉴스</span>
+                <time>2026-12-24 20:25 KST</time>
+              </div>
+              <h3 class="card-title">
+                <a href="https://news.google.com/rss/articles/CBMic0FVX3lxTFBuTnctMm54RE1NSjkwaFlLcndVMGtka052YXZiYURIRjRjQmFmWE9XeXFTSXlmeHFVQkE3X28zaUozWDhuNVVEdHNjOHZfWjBNNW5QaV9SYUg2V2NaT08wM0dXVERJdVRHTV9Cak9HZ1NqNzTSAXdBVV95cUxNc3dsZG9EVk9STG5JTjQ2QVoyV3E4aXdRWjBrWHpRQ00xYTJxME42UVlXRkdSdXNSTlRCQUZHakVMS0V6Uzg0RmJZTnZTV0FLNUtpR0Q5ZzNIMkNBc0ZnR0FhZlUwRzh0SHFZV0QySkY0QnlXMFdXVQ?oc=5" target="_blank" rel="noopener noreferrer">동원그룹, 임원 16명 인사…물류·글로벌 사업 강화</a>
+              </h3>
+              <ul class="bullet-list">
+                
+                <li>기사 제목: 동원그룹, 임원 16명 인사…물류·글로벌 사업 강화</li>
+                
+                <li>출처 및 발행시각: 스트레이트뉴스 (2026-12-24 20:25 KST)</li>
+                
+                <li>AI 요약 호출 중 일시적 오류가 발생해 원문 링크를 대신 제공합니다.</li>
+                
+              </ul>
+            </div>
+            <div class="card-footer">
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMic0FVX3lxTFBuTnctMm54RE1NSjkwaFlLcndVMGtka052YXZiYURIRjRjQmFmWE9XeXFTSXlmeHFVQkE3X28zaUozWDhuNVVEdHNjOHZfWjBNNW5QaV9SYUg2V2NaT08wM0dXVERJdVRHTV9Cak9HZ1NqNzTSAXdBVV95cUxNc3dsZG9EVk9STG5JTjQ2QVoyV3E4aXdRWjBrWHpRQ00xYTJxME42UVlXRkdSdXNSTlRCQUZHakVMS0V6Uzg0RmJZTnZTV0FLNUtpR0Q5ZzNIMkNBc0ZnR0FhZlUwRzh0SHFZV0QySkY0QnlXMFdXVQ?oc=5" target="_blank" rel="noopener noreferrer">
+                원문 보기 ↗
+              </a>
+            </div>
+          </article>
+          
+        </div>
+        
+      </section>
+      
+      <section class="section" id="company-1">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-badge company">COMPANY</span>
+            <h2 class="section-title">CJ대한통운 주요 동향</h2>
+          </div>
+          <span class="section-count">5건</span>
+        </div>
+
+        
+        <div class="cards-grid">
+          
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span class="source-tag">네이버 프리미엄콘텐츠</span>
+                <time>2026-12-25 02:37 KST</time>
+              </div>
+              <h3 class="card-title">
+                <a href="https://news.google.com/rss/articles/CBMifkFVX3lxTE5fVnZXU00xbW83enB0X2xnWEhCdnVGX3NkZm50SzNuWm44RExwYWZOaHhWSnFaZU5NWkRDdlEyU1lTUktVVlU4b05YNGF0OVNVQWlNYU40X1Q1UXl2SVlfeEszTGxFdUJyeHR4d1JTM2pGYjJuWjVTdHhqWlkyQQ?oc=5" target="_blank" rel="noopener noreferrer">택배 1위, 이제 CJ대한통운이 아닌 이유</a>
+              </h3>
+              <ul class="bullet-list">
+                
+                <li>기사 제목: 택배 1위, 이제 CJ대한통운이 아닌 이유</li>
+                
+                <li>출처 및 발행시각: 네이버 프리미엄콘텐츠 (2026-12-25 02:37 KST)</li>
+                
+                <li>AI 요약 호출 중 일시적 오류가 발생해 원문 링크를 대신 제공합니다.</li>
+                
+              </ul>
+            </div>
+            <div class="card-footer">
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMifkFVX3lxTE5fVnZXU00xbW83enB0X2xnWEhCdnVGX3NkZm50SzNuWm44RExwYWZOaHhWSnFaZU5NWkRDdlEyU1lTUktVVlU4b05YNGF0OVNVQWlNYU40X1Q1UXl2SVlfeEszTGxFdUJyeHR4d1JTM2pGYjJuWjVTdHhqWlkyQQ?oc=5" target="_blank" rel="noopener noreferrer">
+                원문 보기 ↗
+              </a>
+            </div>
+          </article>
+          
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span class="source-tag">폴리뉴스 Polinews</span>
+                <time>2026-12-24 19:27 KST</time>
+              </div>
+              <h3 class="card-title">
+                <a href="https://news.google.com/rss/articles/CBMibkFVX3lxTE9jZnExeGNjdVZuSWQ3TjU3X3NDSFlIemRrano1T1YyZzU1d0NlQTVnenNBS3hVVHhCaWZ2dklWZG9mMU0xNG5FMWRmaHNiU2NWeDhiSG5PV0dxSmRBa0Q3SHRwUTZqVlJHZDZQZk9R?oc=5" target="_blank" rel="noopener noreferrer">CJ대한통운, 3년간 1조5000억~2조원 투자···두 자릿수 성장 현실화할까</a>
+              </h3>
+              <ul class="bullet-list">
+                
+                <li>기사 제목: CJ대한통운, 3년간 1조5000억~2조원 투자···두 자릿수 성장 현실화할까</li>
+                
+                <li>출처 및 발행시각: 폴리뉴스 Polinews (2026-12-24 19:27 KST)</li>
+                
+                <li>AI 요약 호출 중 일시적 오류가 발생해 원문 링크를 대신 제공합니다.</li>
+                
+              </ul>
+            </div>
+            <div class="card-footer">
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMibkFVX3lxTE9jZnExeGNjdVZuSWQ3TjU3X3NDSFlIemRrano1T1YyZzU1d0NlQTVnenNBS3hVVHhCaWZ2dklWZG9mMU0xNG5FMWRmaHNiU2NWeDhiSG5PV0dxSmRBa0Q3SHRwUTZqVlJHZDZQZk9R?oc=5" target="_blank" rel="noopener noreferrer">
+                원문 보기 ↗
+              </a>
+            </div>
+          </article>
+          
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span class="source-tag">인벤</span>
+                <time>2026-12-24 17:44 KST</time>
+              </div>
+              <h3 class="card-title">
+                <a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE1kbWc0Y2hidFlaUUI1c1htRFBsNmFvQVNHeWFXRURfOG9DVm1OY2RzeElxalgyYWxCanVUNU43eTFMOTVuNGdKazFLSjctQkxDbHhDNzhTcWFTbjNYQ0tN?oc=5" target="_blank" rel="noopener noreferrer">[이슈] CJ 대한통운 해킹당해</a>
+              </h3>
+              <ul class="bullet-list">
+                
+                <li>기사 제목: [이슈] CJ 대한통운 해킹당해</li>
+                
+                <li>출처 및 발행시각: 인벤 (2026-12-24 17:44 KST)</li>
+                
+                <li>AI 요약 호출 중 일시적 오류가 발생해 원문 링크를 대신 제공합니다.</li>
+                
+              </ul>
+            </div>
+            <div class="card-footer">
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE1kbWc0Y2hidFlaUUI1c1htRFBsNmFvQVNHeWFXRURfOG9DVm1OY2RzeElxalgyYWxCanVUNU43eTFMOTVuNGdKazFLSjctQkxDbHhDNzhTcWFTbjNYQ0tN?oc=5" target="_blank" rel="noopener noreferrer">
+                원문 보기 ↗
+              </a>
+            </div>
+          </article>
+          
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span class="source-tag">뉴스퀘스트</span>
+                <time>2026-12-24 16:57 KST</time>
+              </div>
+              <h3 class="card-title">
+                <a href="https://news.google.com/rss/articles/CBMib0FVX3lxTFBrSWRuS2VmYks3MHhSajM3eWR2aDZDUVA5cEp1eHpORTA3NGU4S1FRWmNIUjZpUlc0SUNKSC1QaFdWYkgtRm5kUGJMZHZIeEE3UDV2V1JaS0FPWGNhbjJGZkFMdFI5LUlHTjZwVkE5TQ?oc=5" target="_blank" rel="noopener noreferrer">CJ대한통운, 청사진은 ‘장밋빛’ 현실은 ‘PBR 0.3배’…이익은 줄고 투자 3배에 재무 압박 ‘현실화’</a>
+              </h3>
+              <ul class="bullet-list">
+                
+                <li>기사 제목: CJ대한통운, 청사진은 ‘장밋빛’ 현실은 ‘PBR 0.3배’…이익은 줄고 투자 3배에 재무 압박 ‘현실화’</li>
+                
+                <li>출처 및 발행시각: 뉴스퀘스트 (2026-12-24 16:57 KST)</li>
+                
+                <li>AI 요약 호출 중 일시적 오류가 발생해 원문 링크를 대신 제공합니다.</li>
+                
+              </ul>
+            </div>
+            <div class="card-footer">
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMib0FVX3lxTFBrSWRuS2VmYks3MHhSajM3eWR2aDZDUVA5cEp1eHpORTA3NGU4S1FRWmNIUjZpUlc0SUNKSC1QaFdWYkgtRm5kUGJMZHZIeEE3UDV2V1JaS0FPWGNhbjJGZkFMdFI5LUlHTjZwVkE5TQ?oc=5" target="_blank" rel="noopener noreferrer">
+                원문 보기 ↗
+              </a>
+            </div>
+          </article>
+          
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span class="source-tag">KBS 뉴스</span>
+                <time>2026-12-24 16:29 KST</time>
+              </div>
+              <h3 class="card-title">
+                <a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE9VUjNod3dLZE9jaFI4NVRKMjhSYl93dzlXQ2pnYkNXRUNwcEpFV1dkd2J6YTJXc0R3ZlREM1hnMUVQQmx1dGVKU2QzUTNsLTNkTkpHMHBBMks3Vk0?oc=5" target="_blank" rel="noopener noreferrer">CJ대한통운 “배송 서비스 챗봇에서 개인정보 유출…이름·동 단위 주소 포함”</a>
+              </h3>
+              <ul class="bullet-list">
+                
+                <li>기사 제목: CJ대한통운 “배송 서비스 챗봇에서 개인정보 유출…이름·동 단위 주소 포함”</li>
+                
+                <li>출처 및 발행시각: KBS 뉴스 (2026-12-24 16:29 KST)</li>
+                
+                <li>AI 요약 호출 중 일시적 오류가 발생해 원문 링크를 대신 제공합니다.</li>
+                
+              </ul>
+            </div>
+            <div class="card-footer">
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE9VUjNod3dLZE9jaFI4NVRKMjhSYl93dzlXQ2pnYkNXRUNwcEpFV1dkd2J6YTJXc0R3ZlREM1hnMUVQQmx1dGVKU2QzUTNsLTNkTkpHMHBBMks3Vk0?oc=5" target="_blank" rel="noopener noreferrer">
+                원문 보기 ↗
+              </a>
+            </div>
+          </article>
+          
+        </div>
+        
+      </section>
+      
+      <section class="section" id="company-2">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-badge company">COMPANY</span>
+            <h2 class="section-title">롯데글로벌로지스 주요 동향</h2>
+          </div>
+          <span class="section-count">4건</span>
+        </div>
+
+        
+        <div class="cards-grid">
+          
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span class="source-tag">더코리아</span>
+                <time>2026-12-24 22:47 KST</time>
+              </div>
+              <h3 class="card-title">
+                <a href="https://news.google.com/rss/articles/CBMiS0FVX3lxTE1aaGJPZjNtM3c2RzJUbzgxQ20waEVqSVJkMzBCSjdrUEsxc3ItM0RQRWc0QTk5TXRYb1dFc0tyVDIwM1BFTXp3MGwzYw?oc=5" target="_blank" rel="noopener noreferrer">군포시, 위독한 독거 노인 구한 택배기사에 감사패 수여 &gt; 뉴스</a>
+              </h3>
+              <ul class="bullet-list">
+                
+                <li>기사 제목: 군포시, 위독한 독거 노인 구한 택배기사에 감사패 수여 &gt; 뉴스</li>
+                
+                <li>출처 및 발행시각: 더코리아 (2026-12-24 22:47 KST)</li>
+                
+                <li>AI 요약 호출 중 일시적 오류가 발생해 원문 링크를 대신 제공합니다.</li>
+                
+              </ul>
+            </div>
+            <div class="card-footer">
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMiS0FVX3lxTE1aaGJPZjNtM3c2RzJUbzgxQ20waEVqSVJkMzBCSjdrUEsxc3ItM0RQRWc0QTk5TXRYb1dFc0tyVDIwM1BFTXp3MGwzYw?oc=5" target="_blank" rel="noopener noreferrer">
+                원문 보기 ↗
+              </a>
+            </div>
+          </article>
+          
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span class="source-tag">매일일보</span>
+                <time>2026-12-24 19:10 KST</time>
+              </div>
+              <h3 class="card-title">
+                <a href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE5tRnJSMHpIRnpqUzAyQWtrc19MSDNjcEFwT3RqeWhhdjRZaUZxTklKVTRJeHQ2RXR2WFMxYkt3T2tTNGdUdWtZM3F1WDJLMjA4VE93SWJ5bmxjcTF4WXQ1LUlVRzI?oc=5" target="_blank" rel="noopener noreferrer">롯데글로벌로지스, 장난감 1100박스 모아 연말 나눔…자원순환 앞장</a>
+              </h3>
+              <ul class="bullet-list">
+                
+                <li>기사 제목: 롯데글로벌로지스, 장난감 1100박스 모아 연말 나눔…자원순환 앞장</li>
+                
+                <li>출처 및 발행시각: 매일일보 (2026-12-24 19:10 KST)</li>
+                
+                <li>AI 요약 호출 중 일시적 오류가 발생해 원문 링크를 대신 제공합니다.</li>
+                
+              </ul>
+            </div>
+            <div class="card-footer">
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE5tRnJSMHpIRnpqUzAyQWtrc19MSDNjcEFwT3RqeWhhdjRZaUZxTklKVTRJeHQ2RXR2WFMxYkt3T2tTNGdUdWtZM3F1WDJLMjA4VE93SWJ5bmxjcTF4WXQ1LUlVRzI?oc=5" target="_blank" rel="noopener noreferrer">
+                원문 보기 ↗
+              </a>
+            </div>
+          </article>
+          
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span class="source-tag">파이낸셜뉴스</span>
+                <time>2026-12-24 18:27 KST</time>
+              </div>
+              <h3 class="card-title">
+                <a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTFBtNVNSNWctaVIxSGRBYUpQb1lIZFNuQV9KVlkweWJHYnRqMG1YRi1peWd3akZCN1NhY3lYSGFUT2FHRF9sUEFQRjVBbkNlV1hsWW5RM0dsWElydw?oc=5" target="_blank" rel="noopener noreferrer">롯데글로벌로지스, 수리한 장난감 아이들에 선물</a>
+              </h3>
+              <ul class="bullet-list">
+                
+                <li>기사 제목: 롯데글로벌로지스, 수리한 장난감 아이들에 선물</li>
+                
+                <li>출처 및 발행시각: 파이낸셜뉴스 (2026-12-24 18:27 KST)</li>
+                
+                <li>AI 요약 호출 중 일시적 오류가 발생해 원문 링크를 대신 제공합니다.</li>
+                
+              </ul>
+            </div>
+            <div class="card-footer">
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTFBtNVNSNWctaVIxSGRBYUpQb1lIZFNuQV9KVlkweWJHYnRqMG1YRi1peWd3akZCN1NhY3lYSGFUT2FHRF9sUEFQRjVBbkNlV1hsWW5RM0dsWElydw?oc=5" target="_blank" rel="noopener noreferrer">
+                원문 보기 ↗
+              </a>
+            </div>
+          </article>
+          
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span class="source-tag">코리아쉬핑가제트</span>
+                <time>2026-12-24 17:43 KST</time>
+              </div>
+              <h3 class="card-title">
+                <a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE92RnJnZzZfcE1MYTBZamlJMzd0c0RJM2R3dXhqbXhkd3FZQkhhSklCd3cybVJXX2Z2MXFlbGFhT3ZCNEYwSVlCdS1OR05MV2k1OF9ZODQzZnNyV3hxeENfNzB5akNBTGs?oc=5" target="_blank" rel="noopener noreferrer">롯데글로벌로지스, 재활센터 환아에 크리스마스 선물</a>
+              </h3>
+              <ul class="bullet-list">
+                
+                <li>기사 제목: 롯데글로벌로지스, 재활센터 환아에 크리스마스 선물</li>
+                
+                <li>출처 및 발행시각: 코리아쉬핑가제트 (2026-12-24 17:43 KST)</li>
+                
+                <li>AI 요약 호출 중 일시적 오류가 발생해 원문 링크를 대신 제공합니다.</li>
+                
+              </ul>
+            </div>
+            <div class="card-footer">
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE92RnJnZzZfcE1MYTBZamlJMzd0c0RJM2R3dXhqbXhkd3FZQkhhSklCd3cybVJXX2Z2MXFlbGFhT3ZCNEYwSVlCdS1OR05MV2k1OF9ZODQzZnNyV3hxeENfNzB5akNBTGs?oc=5" target="_blank" rel="noopener noreferrer">
+                원문 보기 ↗
+              </a>
+            </div>
+          </article>
+          
+        </div>
+        
+      </section>
+      
+      <section class="section" id="company-3">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-badge company">COMPANY</span>
+            <h2 class="section-title">BGF로지스 주요 동향</h2>
+          </div>
+          <span class="section-count">0건</span>
+        </div>
+
+        
+        <div class="empty-card">
+          최근 24시간 내 주요 소식 없음
+        </div>
+        
+      </section>
+      
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      Google News RSS &amp; Gemini 2.5 Flash 기반 자동 생성 대시보드 · 매일 오전 06:30 KST 업데이트
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const CURRENT_DATE = "2026-12-25";
+      const BASE_PATH = "../";
+
+      // 1. Dark / Light mode toggle
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById("theme-toggle");
+      const themeIcon = document.getElementById("theme-icon");
+      const themeText = document.getElementById("theme-text");
+
+      function syncThemeButton() {
+        const isDark = htmlEl.getAttribute("data-theme") === "dark";
+        themeIcon.textContent = isDark ? "☀️" : "🌙";
+        themeText.textContent = isDark ? "라이트 모드" : "다크 모드";
+      }
+
+      syncThemeButton();
+
+      themeBtn.addEventListener("click", function () {
+        const nextTheme = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", nextTheme);
+        try {
+          localStorage.setItem("logistics-brief-theme", nextTheme);
+        } catch (e) {}
+        syncThemeButton();
+      });
+
+      // 2. Dynamic archive dropdown via archive/dates.json
+      const selectEl = document.getElementById("archive-select");
+      let latestDate = CURRENT_DATE;
+
+      fetch(BASE_PATH + "archive/dates.json?t=" + Date.now())
+        .then(function (res) {
+          if (!res.ok) throw new Error("dates.json load failed");
+          return res.json();
+        })
+        .then(function (data) {
+          if (!data || !Array.isArray(data.dates) || data.dates.length === 0) return;
+          latestDate = data.latest || data.dates[0];
+          selectEl.innerHTML = "";
+
+          data.dates.forEach(function (d) {
+            const opt = document.createElement("option");
+            opt.value = d;
+            opt.textContent = d === latestDate ? d + " (최신)" : d;
+            if (d === CURRENT_DATE) {
+              opt.selected = true;
+            }
+            selectEl.appendChild(opt);
+          });
+        })
+        .catch(function () {
+          // Fallback: keep server-side rendered options (e.g. when opened via file://)
+        });
+
+      selectEl.addEventListener("change", function () {
+        const chosen = selectEl.value;
+        if (!chosen || chosen === CURRENT_DATE) return;
+        if (chosen === latestDate) {
+          window.location.href = BASE_PATH + "index.html";
+        } else {
+          window.location.href = BASE_PATH + "archive/" + chosen + ".html";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
