@@ -12,7 +12,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: daily-logistics-brief
   cancel-in-progress: false
 
 jobs:
@@ -52,7 +52,29 @@ jobs:
           else
             DATE_KST=$(TZ="Asia/Seoul" date +"%Y-%m-%d")
             git commit -m "chore: update logistics brief (${DATE_KST})"
-            git push
+
+            PUSHED=false
+            for attempt in 1 2 3; do
+              echo "Syncing with origin/main and pushing (attempt ${attempt}/3)..."
+              if ! git pull --rebase -X theirs origin main; then
+                echo "::warning::Rebase 충돌이 발생했습니다 (시도 ${attempt}/3). git rebase --abort로 원복 후 push를 건너뜁니다. 원격 main과 docs/ 변경 내역을 확인해 주세요."
+                git rebase --abort || true
+                break
+              fi
+
+              if git push origin main; then
+                echo "Successfully pushed updated docs/ to origin/main."
+                PUSHED=true
+                break
+              fi
+
+              echo "::warning::git push가 거절되었습니다 (시도 ${attempt}/3). 최신 origin/main을 다시 받아 재시도합니다..."
+              sleep 2
+            done
+
+            if [ "${PUSHED}" != "true" ]; then
+              echo "::warning::3회 시도 후에도 origin/main으로 push하지 못했습니다. 워크플로우는 중단하지 않고 새로 생성된 docs/로 GitHub Pages 배포를 계속 진행합니다."
+            fi
           fi
 
       - name: Setup Pages
